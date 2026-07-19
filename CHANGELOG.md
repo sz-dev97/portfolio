@@ -6,3 +6,4 @@
 - Phase 3: Case studies section built with 5 real projects and dynamic routing.
 - Phase 4: Services page built with 3 real service offerings.
 - Phase 5: About page updated with real experience timeline, education, and certifications. Conditional Testimonials component created and added to home and about pages.
+- Phase 6: Blog section built using `next-mdx-remote` and `@tailwindcss/typography`, featuring a dynamic slug page and a real sample MDX post.
