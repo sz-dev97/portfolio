@@ -51,13 +51,13 @@ export function ContactForm() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="mt-6 font-display text-3xl font-semibold tracking-tight text-ink">Message sent</h3>
+        <h3 className="mt-6 font-display text-3xl font-semibold tracking-tight text-paper-text">Message sent</h3>
         <p className="mt-3 max-w-sm text-lg leading-relaxed text-slate">
           Thanks for reaching out! I've received your inquiry and will get back to you shortly.
         </p>
         <button
           onClick={() => setStatus('idle')}
-          className="mt-8 rounded-full border border-slate/20 bg-white px-6 py-2 text-sm font-semibold text-ink transition-all hover:border-signal hover:text-signal shadow-sm"
+          className="mt-8 rounded-full border border-slate-700 bg-white/5 px-6 py-2 text-sm font-semibold text-paper-text transition-all hover:border-signal hover:text-signal shadow-sm"
         >
           Send another message
         </button>
@@ -65,7 +65,7 @@ export function ContactForm() {
     );
   }
 
-  const inputClasses = "w-full rounded-2xl border border-slate/20 bg-white/40 px-5 py-4 text-ink placeholder-slate/60 transition-all duration-300 focus:border-signal focus:bg-white focus:outline-none focus:ring-4 focus:ring-signal/10 hover:border-slate/40 hover:bg-white/60 shadow-sm";
+  const inputClasses = "w-full rounded-2xl border border-slate-700 bg-ink/50 px-5 py-4 text-paper-text placeholder-slate-500 transition-all duration-300 focus:border-signal focus:bg-ink focus:outline-none focus:ring-4 focus:ring-signal/10 hover:border-slate-500 hover:bg-ink/70 shadow-inner";
   const labelClasses = "mb-2 block text-xs font-bold uppercase tracking-widest text-slate group-focus-within:text-signal transition-colors";
 
   return (
@@ -109,10 +109,10 @@ export function ContactForm() {
           className={`${inputClasses} appearance-none cursor-pointer`}
           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234B5563'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`, backgroundPosition: 'right 1.25rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.5em 1.5em', paddingRight: '3rem' }}
         >
-          <option value="Custom Web App Development" className="bg-paper text-ink">Custom Web App Development</option>
-          <option value="Business Process Automation" className="bg-paper text-ink">Business Process Automation</option>
-          <option value="Combined Offer" className="bg-paper text-ink">Combined Offer (App + Automation)</option>
-          <option value="Other" className="bg-paper text-ink">Other</option>
+          <option value="Custom Web App Development" className="bg-ink text-paper-text">Custom Web App Development</option>
+          <option value="Business Process Automation" className="bg-ink text-paper-text">Business Process Automation</option>
+          <option value="Combined Offer" className="bg-ink text-paper-text">Combined Offer (App + Automation)</option>
+          <option value="Other" className="bg-ink text-paper-text">Other</option>
         </select>
       </div>
 
@@ -131,7 +131,7 @@ export function ContactForm() {
       </div>
 
       {status === 'error' && (
-        <div className="rounded-2xl border border-red-500/20 bg-red-50 p-5 text-sm leading-relaxed text-red-600">
+        <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-5 text-sm leading-relaxed text-red-400">
           {errorMessage}
         </div>
       )}
