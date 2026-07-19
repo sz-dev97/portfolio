@@ -45,13 +45,19 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-3xl border border-signal/30 bg-signal/10 p-8 text-center backdrop-blur-sm">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-signal text-ink">✓</div>
-        <h3 className="mt-4 text-2xl font-semibold text-paper-text">Message sent</h3>
-        <p className="mt-2 text-slate-300">Thanks for reaching out! I'll get back to you shortly.</p>
+      <div className="flex h-full min-h-[400px] flex-col items-center justify-center rounded-3xl border border-signal/20 bg-gradient-to-b from-signal/5 to-transparent p-10 text-center animate-fade-in-up">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-signal/10 text-signal shadow-[0_0_30px_rgba(18,179,166,0.2)]">
+          <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 className="mt-6 font-display text-3xl font-semibold tracking-tight text-ink">Message sent</h3>
+        <p className="mt-3 max-w-sm text-lg leading-relaxed text-slate">
+          Thanks for reaching out! I've received your inquiry and will get back to you shortly.
+        </p>
         <button
           onClick={() => setStatus('idle')}
-          className="mt-6 text-sm font-semibold text-signal hover:text-white"
+          className="mt-8 rounded-full border border-slate/20 bg-white px-6 py-2 text-sm font-semibold text-ink transition-all hover:border-signal hover:text-signal shadow-sm"
         >
           Send another message
         </button>
@@ -59,11 +65,14 @@ export function ContactForm() {
     );
   }
 
+  const inputClasses = "w-full rounded-2xl border border-slate/20 bg-white/40 px-5 py-4 text-ink placeholder-slate/60 transition-all duration-300 focus:border-signal focus:bg-white focus:outline-none focus:ring-4 focus:ring-signal/10 hover:border-slate/40 hover:bg-white/60 shadow-sm";
+  const labelClasses = "mb-2 block text-xs font-bold uppercase tracking-widest text-slate group-focus-within:text-signal transition-colors";
+
   return (
-    <form onSubmit={handleSubmit} className="grid gap-6">
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="space-y-2">
-          <label htmlFor="name" className="text-sm font-semibold text-slate-700">Name</label>
+    <form onSubmit={handleSubmit} className="grid gap-8">
+      <div className="grid gap-8 sm:grid-cols-2">
+        <div className="group">
+          <label htmlFor="name" className={labelClasses}>Name</label>
           <input
             id="name"
             name="name"
@@ -71,12 +80,12 @@ export function ContactForm() {
             required
             value={formData.name}
             onChange={handleChange}
-            className="w-full rounded-xl border border-slate/20 bg-ink/5 px-4 py-3 text-ink placeholder-slate-500 focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal"
+            className={inputClasses}
             placeholder="Jane Doe"
           />
         </div>
-        <div className="space-y-2">
-          <label htmlFor="email" className="text-sm font-semibold text-slate-700">Email</label>
+        <div className="group">
+          <label htmlFor="email" className={labelClasses}>Email</label>
           <input
             id="email"
             name="email"
@@ -84,30 +93,31 @@ export function ContactForm() {
             required
             value={formData.email}
             onChange={handleChange}
-            className="w-full rounded-xl border border-slate/20 bg-ink/5 px-4 py-3 text-ink placeholder-slate-500 focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal"
+            className={inputClasses}
             placeholder="jane@example.com"
           />
         </div>
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="topic" className="text-sm font-semibold text-slate-700">What do you need help with?</label>
+      <div className="group">
+        <label htmlFor="topic" className={labelClasses}>What do you need help with?</label>
         <select
           id="topic"
           name="topic"
           value={formData.topic}
           onChange={handleChange}
-          className="w-full rounded-xl border border-slate/20 bg-ink/5 px-4 py-3 text-ink focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal"
+          className={`${inputClasses} appearance-none cursor-pointer`}
+          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234B5563'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`, backgroundPosition: 'right 1.25rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.5em 1.5em', paddingRight: '3rem' }}
         >
-          <option value="Custom Web App Development">Custom Web App Development</option>
-          <option value="Business Process Automation">Business Process Automation</option>
-          <option value="Combined Offer">Combined Offer (App + Automation)</option>
-          <option value="Other">Other</option>
+          <option value="Custom Web App Development" className="bg-paper text-ink">Custom Web App Development</option>
+          <option value="Business Process Automation" className="bg-paper text-ink">Business Process Automation</option>
+          <option value="Combined Offer" className="bg-paper text-ink">Combined Offer (App + Automation)</option>
+          <option value="Other" className="bg-paper text-ink">Other</option>
         </select>
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="message" className="text-sm font-semibold text-slate-700">Message</label>
+      <div className="group">
+        <label htmlFor="message" className={labelClasses}>Project Details</label>
         <textarea
           id="message"
           name="message"
@@ -115,13 +125,13 @@ export function ContactForm() {
           rows={5}
           value={formData.message}
           onChange={handleChange}
-          className="w-full resize-none rounded-xl border border-slate/20 bg-ink/5 px-4 py-3 text-ink placeholder-slate-500 focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal"
-          placeholder="Tell me about your project..."
+          className={`${inputClasses} resize-none`}
+          placeholder="Tell me a bit about your goals, timeline, and what you're looking to build..."
         />
       </div>
 
       {status === 'error' && (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600">
+        <div className="rounded-2xl border border-red-500/20 bg-red-50 p-5 text-sm leading-relaxed text-red-600">
           {errorMessage}
         </div>
       )}
@@ -129,9 +139,26 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="inline-flex w-full items-center justify-center rounded-xl bg-signal px-6 py-4 text-base font-semibold text-ink transition hover:bg-[#0f9f8d] disabled:opacity-50 sm:w-auto sm:self-start"
+        className="group relative mt-2 inline-flex items-center justify-center overflow-hidden rounded-full bg-signal px-8 py-4 text-base font-semibold text-ink transition-all hover:bg-[#0f9f8d] disabled:opacity-50 sm:w-auto sm:self-start shadow-[0_8px_16px_rgba(18,179,166,0.2)] hover:shadow-[0_8px_24px_rgba(18,179,166,0.3)] hover:-translate-y-0.5"
       >
-        {status === 'loading' ? 'Sending...' : 'Send message'}
+        <span className="relative z-10 flex items-center gap-2">
+          {status === 'loading' ? (
+            <>
+              Sending
+              <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </>
+          ) : (
+            <>
+              Send Inquiry
+              <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </>
+          )}
+        </span>
       </button>
     </form>
   );

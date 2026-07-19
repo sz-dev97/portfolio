@@ -12,7 +12,6 @@ const config: Config = {
         ink: '#0E1116',
         paper: '#F2F1EC',
         signal: '#12B3A6',
-        slate: '#4B5563',
         'ink-text': '#12151A',
         'paper-text': '#EDEEF0',
       },
