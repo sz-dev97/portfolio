@@ -21,6 +21,20 @@ const config: Config = {
         body: ['Inter', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
+      keyframes: {
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(1rem)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-4px)' },
+        },
+      },
+      animation: {
+        'fade-in-up': 'fadeInUp 0.8s ease-out both',
+        float: 'float 6s ease-in-out infinite',
+      },
     },
   },
   plugins: [],
