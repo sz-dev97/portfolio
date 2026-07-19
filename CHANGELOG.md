@@ -8,3 +8,4 @@
 - Phase 5: About page updated with real experience timeline, education, and certifications. Conditional Testimonials component created and added to home and about pages.
 - Phase 6: Blog section built using `next-mdx-remote` and `@tailwindcss/typography`, featuring a dynamic slug page and a real sample MDX post.
 - Phase 7: Contact page with full client-side form, basic validation, and Resend API integration (with local fallback).
+- Phase 8: Polish and launch prep. Added global SEO metadata, dynamic sitemap.ts, robots.ts, generated Open Graph image and favicon, and wrote DEPLOY.md guide for Hostinger.
