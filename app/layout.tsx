@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}>
       <body className="min-h-screen bg-ink text-paper-text font-body">
         <Header />
-        <main>{children}</main>
+        <main className="pt-24 md:pt-32">{children}</main>
         <Footer />
       </body>
     </html>
