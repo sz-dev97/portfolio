@@ -1,6 +1,12 @@
+import { Metadata } from 'next';
 import { SectionContainer } from '@/components/SectionContainer';
 import { getAllPosts } from '@/lib/mdx';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'Blog | Saad Zaib',
+  description: 'Insights and updates on software engineering, Laravel, React, and automation.',
+};
 
 export default function BlogPage() {
   const posts = getAllPosts();

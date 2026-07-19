@@ -1,6 +1,12 @@
+import { Metadata } from 'next';
 import Link from 'next/link';
 import { SectionContainer } from '@/components/SectionContainer';
 import { projects } from '@/content/projects/projects';
+
+export const metadata: Metadata = {
+  title: 'Work & Case Studies | Saad Zaib',
+  description: 'Portfolio of production systems built with Laravel, PHP, React, and workflow automation.',
+};
 
 export default function WorkPage() {
   return (

@@ -1,6 +1,12 @@
+import { Metadata } from 'next';
 import { SectionContainer } from '@/components/SectionContainer';
 import { ExperienceTimeline } from '@/components/ExperienceTimeline';
 import { Testimonials } from '@/components/Testimonials';
+
+export const metadata: Metadata = {
+  title: 'About | Saad Zaib',
+  description: 'Senior Laravel & React Developer with 5+ years of experience building real production systems.',
+};
 
 export default function AboutPage() {
   return (

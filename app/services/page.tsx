@@ -1,4 +1,10 @@
+import { Metadata } from 'next';
 import { SectionContainer } from '@/components/SectionContainer';
+
+export const metadata: Metadata = {
+  title: 'Services | Saad Zaib',
+  description: 'Custom web app development and business process automation services.',
+};
 
 const services = [
   {

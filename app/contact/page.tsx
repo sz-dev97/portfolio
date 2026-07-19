@@ -1,5 +1,11 @@
+import { Metadata } from 'next';
 import { SectionContainer } from '@/components/SectionContainer';
 import { ContactForm } from '@/components/ContactForm';
+
+export const metadata: Metadata = {
+  title: 'Contact | Saad Zaib',
+  description: 'Get in touch to discuss your next web application or automation project.',
+};
 
 export default function ContactPage() {
   return (
