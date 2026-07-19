@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 const navItems = [
@@ -14,9 +14,43 @@ const navItems = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      // Add background/blur when scrolled past top
+      setIsScrolled(currentScrollY > 20);
+      
+      // Hide header when scrolling down, show when scrolling up
+      if (currentScrollY < lastScrollY || currentScrollY < 50) {
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY && currentScrollY > 50) {
+        setIsVisible(false);
+        setOpen(false); // Close mobile menu automatically
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800 bg-ink/80 backdrop-blur-xl shadow-sm transition-colors duration-300">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 text-paper-text md:px-8">
+    <header 
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
+        isVisible ? 'translate-y-0' : '-translate-y-full'
+      } ${
+        isScrolled 
+          ? 'bg-ink/85 backdrop-blur-xl border-b border-slate-800 shadow-lg py-2' 
+          : 'bg-transparent border-b border-transparent py-4'
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 text-paper-text md:px-8">
         <Link href="/" className="font-display text-lg uppercase tracking-[0.28em] text-paper-text transition hover:text-signal">
           Saad Zaib
         </Link>
@@ -49,10 +83,10 @@ export function Header() {
       </div>
 
       {open ? (
-        <div className="border-t border-slate/10 bg-ink/95 px-6 py-4 text-sm text-paper-text md:hidden">
+        <div className="border-t border-slate-800 bg-ink/95 px-6 py-4 text-sm text-paper-text md:hidden backdrop-blur-xl">
           <div className="flex flex-col gap-3">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} className="block rounded-md px-3 py-2 transition hover:bg-slate/10 hover:text-signal">
+              <Link key={item.href} href={item.href} className="block rounded-lg px-4 py-3 transition hover:bg-white/5 hover:text-signal">
                 {item.label}
               </Link>
             ))}
