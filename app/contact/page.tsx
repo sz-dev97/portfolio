@@ -21,8 +21,8 @@ export default function ContactPage() {
           <div className="mt-12 space-y-8 rounded-[2rem] border border-slate-800 bg-white/[0.02] p-8 shadow-sm">
             <div>
               <p className="text-sm uppercase tracking-[0.3em] text-slate font-semibold">Email</p>
-              <a href="mailto:saadzaib1123@gmail.com" className="mt-2 block text-lg font-medium text-paper-text transition hover:text-signal">
-                saadzaib1123@gmail.com
+              <a href="mailto:szdev.97@gmail.com" className="mt-2 block text-lg font-medium text-paper-text transition hover:text-signal">
+                szdev.97@gmail.com
               </a>
             </div>
             <div>

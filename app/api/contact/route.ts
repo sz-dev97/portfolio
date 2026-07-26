@@ -31,7 +31,7 @@ export async function POST(request: Request) {
 
     const data = await resend.emails.send({
       from: 'Contact Form <onboarding@resend.dev>', // Normally replace this with a verified domain like contact@saadzaib.com
-      to: 'saadzaib1123@gmail.com',
+      to: 'szdev.97@gmail.com',
       subject: `New Portfolio Inquiry: ${topic} from ${name}`,
       text: `
 Name: ${name}
